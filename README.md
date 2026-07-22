@@ -43,3 +43,10 @@ The application flow is as follows:
 5. Detailed liveboard renders and, when the `onData` event fires, we use `HostEvent.UpdateFilters` to pass the value of the state filter to ThoughtSpot
 6. Liveboard re-renders with the appropriate state filter applied
 
+## Important sections
+
+Below you'll find links to specifically important parts of this repo. These are provided for convenience as much of the content in this repo is not ThoughtSpot-specific:
+
+* [**Click Event**](./src/components/liveboard/liveboard.tsx#L42-L52): This function handles the click event. Note that we use `data.vizId === env.NEXT_PUBLIC_CLICK_ANSWER` to ensure that we only handle click events on a single answer. Without this, we would get failures as the application would try to navigate on every click.
+* [**Apply Filters**](./src/components/liveboard/liveboard.tsx#L29-L40): This function waits for the liveboard to load and then applies filters, if present. We wait for the liveboard to load to prevent race conditions where we try to apply filters prior to the liveboard being ready.
+* [**Type Definitions**](./src/types/thoughtspot.d.ts): If you are not using Typescript, you can ignore this section. If you are using Typescript, this application leverages a couple of custom type definitions related to event payloads. This section is called out primarily as a warning that these types **should not** be considered comprehensive. They exist solely for this application and should not be used for production development.
